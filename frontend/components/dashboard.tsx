@@ -344,17 +344,6 @@ export default function Dashboard() {
               />
 
               <button
-                onClick={() => {
-                  setSearchQuery("");
-                  setSearchResults([]);
-                  setSearchError("");
-                }}
-                className="rounded-lg bg-gray-100 px-4 py-3 font-medium text-gray-800 hover:bg-gray-200"
-              >
-                Clear
-              </button>
-
-              <button
                 onClick={() => setSearchOpen(false)}
                 className="rounded-lg bg-gray-100 px-4 py-3 font-medium text-gray-800 hover:bg-gray-200"
               >
