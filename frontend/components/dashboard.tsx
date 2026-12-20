@@ -11,6 +11,8 @@ import {
   LogOut,
   Search,
   Sparkles,
+  Menu,
+  X,
 } from "lucide-react";
 import {
   ResponsiveContainer,
@@ -74,6 +76,8 @@ const activities = [
 
 export default function Dashboard() {
   const router = useRouter();
+
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [userName, setUserName] = useState("User");
@@ -149,7 +153,14 @@ export default function Dashboard() {
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
+    setMobileMenuOpen(false);
     router.replace("/login");
+  };
+
+  // Close mobile drawer and navigate
+  const handleNavigation = (path: string) => {
+    setMobileMenuOpen(false);
+    router.push(path);
   };
 
   // Search registered users through the backend API
@@ -250,7 +261,7 @@ export default function Dashboard() {
 
   return (
     <div className="flex min-h-screen bg-gray-50">
-      {/* Sidebar */}
+      {/* Desktop Sidebar */}
       <aside className="hidden w-64 flex-col border-r bg-white p-6 md:flex">
         <h1 className="mb-10 text-2xl font-bold text-blue-600">
           InsightAI
@@ -291,17 +302,105 @@ export default function Dashboard() {
         </nav>
       </aside>
 
-      {/* Main Dashboard */}
-      <main className="flex-1 p-4 md:p-8">
-        <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h2 className="text-2xl font-bold text-gray-800 md:text-3xl">
-              Dashboard
-            </h2>
+      {/* Mobile Sidebar Drawer */}
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 z-50 md:hidden">
+          {/* Backdrop */}
+          <button
+            type="button"
+            aria-label="Close navigation menu"
+            onClick={() => setMobileMenuOpen(false)}
+            className="absolute inset-0 bg-black/50"
+          />
 
-            <p className="mt-1 text-gray-600">
-              Welcome back, {userName}! Here's your analytics overview.
-            </p>
+          {/* Drawer */}
+          <aside className="relative flex h-full w-72 max-w-[85vw] flex-col bg-white p-6 shadow-xl">
+            <div className="mb-10 flex items-center justify-between">
+              <h1 className="text-2xl font-bold text-blue-600">
+                InsightAI
+              </h1>
+
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-lg p-2 text-gray-700 hover:bg-gray-100"
+                aria-label="Close menu"
+              >
+                <X size={24} />
+              </button>
+            </div>
+
+            <nav className="space-y-3">
+              <button
+                onClick={() => handleNavigation("/")}
+                className="flex w-full items-center gap-3 rounded-lg bg-blue-50 px-4 py-3 text-left font-medium text-blue-600"
+              >
+                <LayoutDashboard size={20} />
+                Dashboard
+              </button>
+
+              <button
+                onClick={() => handleNavigation("/reports")}
+                className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left text-gray-700 hover:bg-gray-100"
+              >
+                <TrendingUp size={20} />
+                Reports
+              </button>
+
+              <button
+                onClick={() => handleNavigation("/users")}
+                className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left text-gray-700 hover:bg-gray-100"
+              >
+                <Users size={20} />
+                Users
+              </button>
+
+              <button
+                onClick={() => handleNavigation("/ai-assistant")}
+                className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left text-gray-700 hover:bg-gray-100"
+              >
+                <Sparkles size={20} />
+                AI Assistant
+              </button>
+            </nav>
+
+            <div className="mt-auto border-t pt-5">
+              <button
+                onClick={handleLogout}
+                className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left text-red-600 hover:bg-red-50"
+              >
+                <LogOut size={20} />
+                Logout
+              </button>
+            </div>
+          </aside>
+        </div>
+      )}
+
+      {/* Main Dashboard */}
+      <main className="min-w-0 flex-1 p-4 md:p-8">
+        <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-start gap-3">
+            {/* Mobile Hamburger Button */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              className="mt-1 rounded-lg border bg-white p-2 text-gray-700 hover:bg-gray-100 md:hidden"
+              aria-label="Open navigation menu"
+              aria-expanded={mobileMenuOpen}
+            >
+              <Menu size={24} />
+            </button>
+
+            <div>
+              <h2 className="text-2xl font-bold text-gray-800 md:text-3xl">
+                Dashboard
+              </h2>
+
+              <p className="mt-1 text-gray-600">
+                Welcome back, {userName}! Here's your analytics overview.
+              </p>
+            </div>
           </div>
 
           {/* Header Actions */}
@@ -325,7 +424,7 @@ export default function Dashboard() {
               className="flex items-center gap-2 rounded-lg bg-red-500 px-4 py-3 text-white hover:bg-red-600"
             >
               <LogOut size={18} />
-              Logout
+              <span>Logout</span>
             </button>
           </div>
         </header>
@@ -475,9 +574,7 @@ export default function Dashboard() {
                   tick={{ fill: "#374151" }}
                 />
 
-                <YAxis
-                  tick={{ fill: "#374151" }}
-                />
+                <YAxis tick={{ fill: "#374151" }} />
 
                 <Tooltip
                   contentStyle={{
