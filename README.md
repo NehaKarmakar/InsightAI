@@ -1,27 +1,62 @@
-
-
 # InsightAI – AI-Powered Analytics Dashboard
 
-## 1. Project Overview
+A modern, responsive SaaS analytics dashboard that combines business analytics, interactive data visualization, user management, and AI-powered insights in one application.
 
-InsightAI is a full-stack AI-powered analytics dashboard designed to provide users with an interactive platform for monitoring business metrics, managing users, exploring reports, and receiving AI-assisted insights.
+InsightAI is designed to demonstrate modern frontend engineering practices using Next.js, React, TypeScript, Tailwind CSS, REST API integration, AI-assisted development, automated testing, and cloud deployment.
 
-The application combines modern frontend technologies with secure backend APIs, database integration, and Generative AI to demonstrate a scalable SaaS dashboard architecture.
+## Live Demo
 
-## 2. Key Features
+**Live Application:** https://insightai-frontend-5s2o8dkfw-neha-9b0a.vercel.app/
 
-- Interactive dashboard with KPI cards and revenue charts
-- AI-powered assistant using Google Gemini
+**GitHub Repository:** https://github.com/NehaKarmakar/InsightAI
+
+## Project Overview
+
+InsightAI provides a centralized dashboard for exploring business metrics, monitoring revenue trends, managing users, reviewing reports, and interacting with an AI assistant for business insights.
+
+The project focuses on building a professional SaaS experience with responsive UI, reusable components, secure authentication, API integration, maintainable architecture, and production deployment.
+
+## Key Features
+
+### Analytics Dashboard
+- KPI cards for business metrics
+- Revenue visualization using interactive charts
+- Recent activity overview
+- Responsive analytics interface
+
+### AI-Powered Assistant
+- AI chat interface powered by Google Gemini
+- AI-generated business insights
+- Dashboard-related analytical questions
+- Backend API integration for AI responses
+- Error handling for AI requests
+
+### Authentication and User Management
 - User registration and login
-- JWT-based authentication and protected APIs
-- MongoDB database integration
-- User management with search, filtering, sorting, and pagination
-- Analytics and reports page
-- Recent activity dashboard section
-- Responsive layout and reusable UI components
-- REST API integration between frontend and backend
+- Password hashing using bcryptjs
+- JWT-based authentication
+- Protected backend API endpoints
+- MongoDB user data storage
 
-## 3. Technology Stack
+### User Management
+- User listing
+- Search by name and email
+- Date filtering
+- Sorting
+- Pagination
+
+### Reports
+- Analytics reports interface
+- Business metrics presentation
+- Interactive dashboard-oriented reporting
+
+### Responsive Design
+- Desktop, tablet, and mobile layouts
+- Mobile navigation with hamburger menu
+- Consistent dashboard styling
+- Responsive UI components
+
+## Technology Stack
 
 ### Frontend
 - Next.js
@@ -35,163 +70,306 @@ The application combines modern frontend technologies with secure backend APIs, 
 - Node.js
 - Express.js
 - TypeScript
-- MongoDB
+- REST API architecture
+
+### Database
+- MongoDB Atlas
 - Mongoose
 
-### Authentication and AI
-- JSON Web Tokens (JWT)
-- bcryptjs
+### AI Integration
 - Google Gemini API
 
-### Development Tools
-- Visual Studio Code
-- Postman
-- Git
-- GitHub
+### Authentication and Security
+- JSON Web Tokens (JWT)
+- bcryptjs
+- Protected API routes
+- Environment-based configuration
 
-## 4. Project Architecture
+### Testing and Quality Assurance
+- Vitest
+- React Testing Library
+- Playwright
+- TypeScript checks
+- Production build validation
 
-InsightAI follows a client-server architecture.
+### Deployment and CI/CD
+- Vercel for frontend deployment
+- Render for backend deployment
+- MongoDB Atlas for database hosting
+- GitHub Actions for CI/CD
 
-- Frontend: Provides the dashboard interface, navigation, forms, charts, and AI chat experience.
-- Backend: Handles authentication, business APIs, authorization, and AI requests.
-- Database: MongoDB stores application user information.
-- AI Service: Google Gemini processes AI assistant requests through the backend.
+## Application Architecture
 
-## 5. Project Structure
+InsightAI follows a frontend-backend architecture.
 
-```text
-insight-ai/
-├── frontend/
-│   ├── app/
-│   │   ├── ai-assistant/
-│   │   ├── login/
-│   │   ├── signup/
-│   │   ├── reports/
-│   │   ├── users/
-│   │   └── ...
-│   ├── components/
-│   │   └── dashboard.tsx
-│   └── package.json
-├── backend/
-│   ├── src/
-│   │   ├── config/
-│   │   ├── controllers/
-│   │   ├── middleware/
-│   │   ├── models/
-│   │   ├── routes/
-│   │   └── server.ts
-│   ├── .env
-│   └── package.json
-├── .gitignore
-└── README.md
+```mermaid
+flowchart TD
+    U[User] --> F[Next.js Frontend]
+    F --> A[Express REST API]
+    A --> M[Authentication Middleware]
+    M --> D[MongoDB Atlas]
+    A --> G[Google Gemini API]
+    A --> R[Dashboard and User Data]
+    R --> F
+    G --> F
 ```
 
-## 6. Getting Started
+### Frontend Structure
+
+```text
+frontend/
+├── app/
+│   ├── ai-assistant/
+│   ├── login/
+│   ├── reports/
+│   ├── signup/
+│   ├── users/
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+├── components/
+│   └── dashboard.tsx
+├── public/
+├── tests/
+├── package.json
+├── next.config.ts
+├── playwright.config.ts
+├── vitest.config.ts
+├── vitest.setup.ts
+└── tsconfig.json
+```
+
+### Backend Structure
+
+```text
+backend/
+├── src/
+│   ├── config/
+│   │   └── db.ts
+│   ├── controllers/
+│   │   └── aiController.ts
+│   ├── middleware/
+│   │   └── auth.ts
+│   ├── models/
+│   │   └── User.ts
+│   ├── routes/
+│   │   ├── ai.ts
+│   │   └── auth.ts
+│   └── server.ts
+├── package.json
+└── tsconfig.json
+```
+
+## API Overview
+
+The backend exposes REST API endpoints for authentication, dashboard data, user management, and AI interaction.
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Backend root endpoint |
+| GET | `/api/health` | Health check |
+| POST | `/api/auth/signup` | User registration |
+| POST | `/api/auth/login` | User login |
+| GET | `/api/auth/profile` | Authenticated user profile |
+| GET | `/api/dashboard/stats` | Dashboard analytics |
+| GET | `/api/users` | User listing and management |
+| POST | `/api/ai/chat` | AI assistant interaction |
+
+Protected endpoints use authentication middleware to verify access.
+
+## AI Integration
+
+InsightAI integrates Google Gemini through the backend.
+
+The AI assistant allows users to interact with business analytics using natural language.
+
+The implementation includes:
+- Backend AI API integration
+- Prompt-based AI interaction
+- Dynamic AI-generated responses
+- Request error handling
+- Environment-based API key configuration
+
+AI-generated code and implementation decisions were reviewed and refined during development.
+
+## Environment Configuration
+
+Environment variables are used to configure the application without exposing sensitive credentials in source code.
+
+### Backend
+
+Create a `.env` file inside the `backend/` directory.
+
+Example configuration:
+
+```env
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_secure_jwt_secret
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+### Frontend
+
+Create a `.env.local` file inside the `frontend/` directory.
+
+```env
+NEXT_PUBLIC_API_URL=your_backend_api_url
+```
+
+Replace the placeholder values with your actual environment configuration.
+
+
+
+## Installation and Setup
 
 ### Prerequisites
 
 - Node.js and npm
 - MongoDB Atlas account or MongoDB instance
 - Google Gemini API key
+- Git
 
-### Backend Setup
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/NehaKarmakar/InsightAI.git
+cd InsightAI
+```
+
+### 2. Configure the Backend
 
 ```bash
 cd backend
 npm install
 ```
 
-Create a `.env` file inside the backend folder:
+Create the backend `.env` file and configure the required environment variables.
 
-```env
-PORT=5000
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_secure_secret
-GEMINI_API_KEY=your_gemini_api_key
-```
-
-Start the backend:
+Run the backend using the available development script:
 
 ```bash
 npm run dev
 ```
 
-### Frontend Setup
+### 3. Configure the Frontend
 
 Open another terminal:
 
 ```bash
 cd frontend
 npm install
+```
+
+Create the frontend `.env.local` file and configure the backend API URL.
+
+Start the frontend development server:
+
+```bash
 npm run dev
 ```
 
-Open the application at:
+### 4. Open the Application
 
+Visit:
+
+```text
 http://localhost:3000
+```
 
-## 7. API Endpoints
+Ensure the backend is running and the required database and AI environment variables are configured.
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/` | Backend welcome message |
-| GET | `/api/health` | API health check |
-| POST | `/api/auth/signup` | Register a new user |
-| POST | `/api/auth/login` | Authenticate user |
-| GET | `/api/auth/profile` | Get authenticated user profile |
-| GET | `/api/dashboard/stats` | Retrieve dashboard statistics |
-| GET | `/api/users` | Retrieve users with search and pagination |
-| POST | `/api/ai/chat` | Send a message to the AI assistant |
+## Testing
 
-Protected endpoints require valid authentication.
+InsightAI includes automated testing and build validation.
 
-## 8. AI Integration
+### Unit and Component Testing
 
-InsightAI integrates Google Gemini to provide an AI-powered chat assistant.
+Vitest and React Testing Library are configured for frontend testing.
 
-The assistant can respond to user questions and provide dashboard-related insights using relevant application context.
+Reported test result:
 
-AI requests are handled by the backend to keep API credentials secure and separate from frontend code.
+- 6 Vitest tests passed
 
-## 9. Security
+### End-to-End Testing
 
-- JWT-based authentication
-- Password hashing using bcryptjs
-- Protected backend routes
-- Environment variables for sensitive credentials
-- Backend authorization for protected resources
+Playwright is configured for browser-based testing.
 
-## 10. Testing and Quality Assurance
+Reported test result:
 
-API endpoints are tested using Postman.
+- 8 Playwright smoke tests passed
 
-Frontend functionality is manually verified during development.
+### Build and TypeScript Validation
 
-Automated unit, component, and end-to-end testing with Vitest, React Testing Library, and Playwright is planned as part of the final project quality assurance process.
+The project was verified with:
 
-## 11. Deployment
+- Successful production build
+- Successful TypeScript checks
+- Static page generation
+- GitHub Actions CI workflow
 
-The planned deployment architecture is:
+The current automated tests primarily cover smoke and page-rendering scenarios. Comprehensive interactive workflow and accessibility coverage can be expanded further.
 
-- Frontend: Vercel
-- Backend: Render
-- Database: MongoDB Atlas
+Refer to `TESTING_REPORT.md` for testing details.
 
-Production environment variables will be configured securely through the hosting platforms.
+## Performance, Security, and Accessibility
 
-Live deployment links will be added after deployment and verification.
+The project incorporates several production-oriented practices:
 
-## 12. Future Improvements
+- Responsive layouts
+- Next.js production build optimization
+- Environment-based configuration
+- Password hashing
+- JWT authentication
+- Protected API endpoints
+- API error handling
+- SEO metadata configuration
+- Accessibility and usability review documentation
 
-- Automated unit and end-to-end testing
-- Exportable analytics reports
-- Live business analytics data
-- Additional AI-powered insights
-- Production deployment and CI/CD automation
-- Expanded accessibility and performance testing
+Refer to `ACCESSIBILITY_AUDIT.md` for accessibility review notes.
 
-## 13. Project Goal
+## Project Documentation
 
-The goal of InsightAI is to demonstrate modern full-stack development practices, responsive dashboard design, secure API integration, AI-assisted functionality, maintainable architecture, and production deployment readiness.
+Additional project documentation is available in the repository:
 
+| File | Description |
+|---|---|
+| `PROJECT_DESIGN.md` | Project architecture, UI/UX, and design documentation |
+| `AI_DEVELOPMENT.md` | AI-assisted development workflow and implementation notes |
+| `TESTING_REPORT.md` | Testing setup, results, and quality assurance notes |
+| `ACCESSIBILITY_AUDIT.md` | Accessibility and usability review |
+
+## Deployment
+
+The application is deployed using cloud hosting services.
+
+- **Frontend:** Vercel
+- **Backend:** Render
+- **Database:** MongoDB Atlas
+- **CI/CD:** GitHub Actions
+
+The live frontend is available at:
+
+https://insightai-frontend-5s2o8dkfw-neha-9b0a.vercel.app/
+
+## Future Improvements
+
+Potential future enhancements include:
+
+- Expanded unit and component test coverage
+- More comprehensive end-to-end workflow testing
+- Advanced analytics and customizable reports
+- Additional dashboard visualizations
+- Improved AI insight generation
+- Expanded accessibility testing
+- More detailed analytics and data export functionality
+
+## Author
+
+**InsightAI Development Project**
+
+GitHub: https://github.com/NehaKarmakar/InsightAI
+
+## License
+
+This project was developed as a frontend engineering and AI-powered SaaS dashboard assignment.
