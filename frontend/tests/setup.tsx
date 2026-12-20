@@ -1,17 +1,16 @@
+import "@testing-library/jest-dom";
+import { vi } from "vitest";
 
-import { describe, it, expect } from "vitest";
-import { render, screen } from "@testing-library/react";
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({
+    push: vi.fn(),
+    replace: vi.fn(),
+    back: vi.fn(),
+    refresh: vi.fn(),
+    prefetch: vi.fn(),
+  }),
+  usePathname: () => "/",
+  useSearchParams: () => new URLSearchParams(),
+}));
 
-function TestComponent() {
-  return <h1>InsightAI Testing Setup</h1>;
-}
-
-describe("InsightAI Testing Setup", () => {
-  it("renders the test component successfully", () => {
-    render(<TestComponent />);
-
-    expect(
-      screen.getByRole("heading", { name: "InsightAI Testing Setup" })
-    ).toBeInTheDocument();
-  });
-});
+Element.prototype.scrollIntoView = vi.fn();
