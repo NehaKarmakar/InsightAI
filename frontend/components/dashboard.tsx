@@ -108,7 +108,7 @@ export default function Dashboard() {
 
       try {
         const response = await fetch(
-          "http://localhost:5000/api/dashboard/stats",
+          `${process.env.NEXT_PUBLIC_API_URL}/api/dashboard/stats`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -173,7 +173,7 @@ export default function Dashboard() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/users?search=${encodeURIComponent(
+        `${process.env.NEXT_PUBLIC_API_URL}/api/users?search=${encodeURIComponent(
           value
         )}&page=1&limit=5`,
         {
